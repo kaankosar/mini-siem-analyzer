@@ -1,0 +1,13 @@
+2026-12-17 08:12:01 | IP: 192.168.1.15 | EVENT: LOGIN_SUCCESS | USER: admin | DETAIL: Successful SSH login from internal network
+2026-12-17 08:14:22 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: root | DETAIL: Failed password for root port 54312 ssh2
+2026-12-17 08:14:24 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: root | DETAIL: Failed password for root port 54314 ssh2
+2026-12-17 08:14:25 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: admin | DETAIL: Failed password for admin port 54318 ssh2
+2026-12-17 08:14:27 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: ubuntu | DETAIL: Failed password for ubuntu port 54320 ssh2
+2026-12-17 08:14:29 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: test | DETAIL: Failed password for test port 54325 ssh2
+2026-12-17 08:14:31 | IP: 45.33.32.156 | EVENT: LOGIN_FAILED | USER: root | DETAIL: Failed password for root port 54329 ssh2
+2026-12-17 08:20:10 | IP: 10.0.0.42 | EVENT: HTTP_REQUEST | USER: guest | DETAIL: GET /index.html HTTP/1.1 200
+2026-12-17 08:22:45 | IP: 185.220.101.4 | EVENT: HTTP_REQUEST | USER: guest | DETAIL: GET /products.php?id=1 UNION SELECT username,password FROM users-- HTTP/1.1
+2026-12-17 08:23:12 | IP: 185.220.101.4 | EVENT: HTTP_REQUEST | USER: guest | DETAIL: POST /login.php payload: admin OR 1=1
+2026-12-17 08:25:00 | IP: 192.168.1.88 | EVENT: SUDO_ATTEMPT | USER: stajyer | DETAIL: user NOT in sudoers ; TTY=pts/0 ; COMMAND=/bin/cat /etc/shadow
+2026-12-17 08:30:19 | IP: 91.132.147.22 | EVENT: HTTP_REQUEST | USER: guest | DETAIL: GET /search?q=<script>alert(1)</script> HTTP/1.1
+2026-12-17 08:35:40 | IP: 192.168.1.15 | EVENT: HTTP_REQUEST | USER: admin | DETAIL: GET /dashboard HTTP/1.1 200

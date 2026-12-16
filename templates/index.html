@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini SIEM & SOC Threat Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="badge-live">● LIVE SOC</span>
+            <h1>Mini SIEM & Security Log Analyzer</h1>
+        </div>
+        <button id="resetBtn" class="btn-secondary">Örnek Logları Sıfırla</button>
+    </header>
+
+    <main class="dashboard">
+        <!-- Özet İstatistik Kartları -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-title">Toplam Tespit Edilen Alarm</span>
+                <strong class="kpi-value" id="totalAlerts">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title">Açık Olay (Open Incidents)</span>
+                <strong class="kpi-value warning" id="openAlerts">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title">Kritik Tehditler (Critical)</span>
+                <strong class="kpi-value critical" id="criticalCount">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title">Benzersiz Saldırgan IP</span>
+                <strong class="kpi-value info" id="uniqueIps">0</strong>
+            </div>
+        </section>
+
+        <!-- Grafikler ve Canlı Log Gönderme Alanı -->
+        <section class="middle-grid">
+            <div class="panel">
+                <h2>Saldırı Türleri Dağılımı</h2>
+                <div class="chart-wrapper">
+                    <canvas id="attackChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Canlı Log Analizi & Enjeksiyonu</h2>
+                <p class="panel-desc">SIEM formatında ham sunucu logu yapıştırarak anlık tehdit simülasyonu yapın:</p>
+                <textarea id="rawLogInput" rows="6" placeholder="2026-12-17 09:15:00 | IP: 203.0.113.55 | EVENT: HTTP_REQUEST | USER: guest | DETAIL: GET /item?id=1 UNION SELECT password FROM admin"></textarea>
+                <div class="action-row">
+                    <button id="analyzeBtn" class="btn-primary">Logları Analiz Et</button>
+                    <span id="uploadStatus" class="status-msg"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alarm Tablosu -->
+        <section class="panel">
+            <div class="table-header">
+                <h2>Güvenlik Olayları ve Alarm Kuyruğu</h2>
+                <select id="severityFilter">
+                    <option value="ALL">Tüm Seviyeler</option>
+                    <option value="Critical">Sadece Critical</option>
+                    <option value="High">Sadece High</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Zaman</th>
+                            <th>Saldırı Türü</th>
+                            <th>Seviye</th>
+                            <th>Kaynak IP</th>
+                            <th>Hedef Kullanıcı</th>
+                            <th>Açıklama</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

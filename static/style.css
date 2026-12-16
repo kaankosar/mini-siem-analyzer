@@ -1,0 +1,239 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #0b0e14;
+    color: #e6edf3;
+    padding-bottom: 40px;
+}
+
+.navbar {
+    background-color: #161b22;
+    border-bottom: 1px solid #30363d;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand h1 {
+    font-size: 1.25rem;
+    color: #f0f6fc;
+}
+
+.badge-live {
+    background-color: rgba(63, 185, 80, 0.15);
+    color: #3fb950;
+    border: 1px solid rgba(63, 185, 80, 0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.dashboard {
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.kpi-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kpi-title {
+    color: #8b949e;
+    font-size: 0.85rem;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    color: #f0f6fc;
+}
+
+.kpi-value.critical { color: #f85149; }
+.kpi-value.warning { color: #d29922; }
+.kpi-value.info { color: #58a6ff; }
+
+.middle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .middle-grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.panel h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: #f0f6fc;
+}
+
+.panel-desc {
+    color: #8b949e;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.chart-wrapper {
+    height: 220px;
+    position: relative;
+}
+
+textarea {
+    width: 100%;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #c9d1d9;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #58a6ff;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background-color: #238636;
+    color: #ffffff;
+}
+
+.btn-primary:hover { background-color: #2ea043; }
+
+.btn-secondary {
+    background-color: #21262d;
+    color: #c9d1d9;
+    border-color: #30363d;
+}
+
+.btn-secondary:hover { background-color: #30363d; }
+
+.btn-resolve {
+    background-color: #1f6feb;
+    color: #ffffff;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+}
+
+.btn-resolve:disabled {
+    background-color: #21262d;
+    color: #8b949e;
+    cursor: default;
+}
+
+.status-msg {
+    font-size: 0.85rem;
+    color: #3fb950;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+select {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #21262d;
+}
+
+th {
+    color: #8b949e;
+    font-weight: 600;
+}
+
+.sev-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+.sev-Critical {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #f85149;
+    border: 1px solid rgba(248, 81, 73, 0.4);
+}
+
+.sev-High {
+    background-color: rgba(210, 153, 34, 0.15);
+    color: #d29922;
+    border: 1px solid rgba(210, 153, 34, 0.4);
+}
+
+.status-Open { color: #f85149; font-weight: 600; }
+.status-Resolved { color: #3fb950; font-weight: 600; }
